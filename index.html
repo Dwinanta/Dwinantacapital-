@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dwinanta Capital</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #151522;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid #eeeeF5;
+      background: rgba(255,255,255,.95);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #5724d8, #3d72ff);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #5724d8;
+    }
+
+    .nav-button {
+      padding: 10px 18px;
+      border: 1px solid #e4e1f5;
+      border-radius: 12px;
+      color: #5724d8;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 75px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: #eee8ff;
+      filter: blur(100px);
+      border-radius: 50%;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: .7;
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 15px;
+      background: #f3efff;
+      color: #5724d8;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 70px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #5724d8, #3775ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: auto;
+      color: #6b6b78;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* SECTION */
+
+    section {
+      padding: 30px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #777783;
+      font-size: 14px;
+    }
+
+    /* CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .crypto-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #eceaf3;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 35px rgba(60,30,120,.06);
+      transition: .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(80,40,180,.12);
+      border-color: #d8ceff;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .brand-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f0eaff, #eef4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5724d8;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .card h3 {
+      font-size: 20px;
+    }
+
+    .card small {
+      color: #858591;
+    }
+
+    .card p {
+      color: #73737e;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .visit {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      background: #f4f0ff;
+      color: #5724d8;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .visit:hover {
+      background: linear-gradient(90deg, #5724d8, #3775ff);
+      color: white;
+    }
+
+    /* SIGNAL */
+
+    .signal {
+      margin: 50px 0 20px;
+      background: linear-gradient(135deg, #f8f5ff, #f4f8ff);
+      border: 1px solid #e7e1fa;
+      border-radius: 25px;
+      padding: 45px 25px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .signal h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .signal p {
+      color: #71717d;
+      max-width: 550px;
+      margin: 0 auto 25px;
+      line-height: 1.6;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, #5724d8, #3775ff);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(87,36,216,.2);
+    }
+
+    /* DONATE */
+
+    .donate {
+      text-align: center;
+      padding: 30px 0 70px;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      padding: 13px 25px;
+      border: 1px solid #ddd8ee;
+      border-radius: 13px;
+      color: #5724d8;
+      font-weight: 700;
+      background: white;
+    }
+
+    .donate p {
+      color: #8a8a94;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid #eeeef3;
+      padding: 28px 0;
+      text-align: center;
+      color: #888893;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #5724d8;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 700px) {
+
+      .hero {
+        padding: 55px 0 40px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .cards,
+      .crypto-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .signal {
+        margin-top: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        DWINANTA<br>
+        <span>CAPITAL</span>
+      </div>
+    </div>
+
+    <a href="#signal" class="nav-button">
+      Free Signal →
+    </a>
+
+  </div>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="badge">
+        FINANCE • TRADING • INVESTMENT
+      </div>
+
+      <h1>
+        Grow Your Capital,<br>
+        <span class="gradient-text">
+          Grow Your Future.
+        </span>
+      </h1>
+
+      <p>
+        Temukan platform trading dan investasi yang sesuai
+        untuk perjalanan finansialmu.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOREX -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Forex Brokers</h2>
+        <p>Platform untuk trading forex &amp; CFD</p>
+      </div>
+
+
+      <div class="cards">
+
+        <!-- EXNESS -->
+
+        <div class="card">
+
+          <div class="card-top">
+
+            <div class="brand-icon">
+              EX
+            </div>
+
+            <div>
+              <h3>Exness</h3>
+              <small>Forex Broker</small>
+            </div>
+
+          </div>
+
+          <p>
+            Platform trading dengan berbagai instrumen
+            dan fitur untuk trader global.
+          </p>
+
+          <a
+            href="LINK_AFFILIATE_EXNESS"
+            target="_blank"
+            class="visit">
+            Visit Exness →
+          </a>
+
+        </div>
+
+
+        <!-- XM -->
+
+        <div class="card">
+
+          <div class="card-top">
+
+            <div class="brand-icon">
+              XM
+            </div>
+
+            <div>
+              <h3>XM</h3>
+              <small>Forex Broker</small>
+            </div>
+
+          </div>
+
+          <p>
+            Broker global untuk forex, commodities,
+            indices dan berbagai instrumen lainnya.
+          </p>
+
+          <a
+            href="LINK_AFFILIATE_XM"
+            target="_blank"
+            class="visit">
+            Visit XM →
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CRYPTO -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Crypto Exchange</h2>
+        <p>Exchange untuk trading aset digital</p>
+      </div>
+
+
+      <div class="cards crypto-cards">
+
+
+        <!-- BINANCE -->
+
+        <div class="card">
+
+          <div class="card-top">
+
+            <div class="brand-icon">
+              B
+            </div>
+
+            <div>
+              <h3>Binance</h3>
+              <small>Crypto Exchange</small>
+            </div>
+
+          </div>
+
+          <p>
+            Salah satu platform crypto terbesar
+            dengan berbagai market dan produk.
+          </p>
+
+          <a
+            href="LINK_AFFILIATE_BINANCE"
+            target="_blank"
+            class="visit">
+            Visit Binance →
+          </a>
+
+        </div>
+
+
+        <!-- BYBIT -->
+
+        <div class="card">
+
+          <div class="card-top">
+
+            <div class="brand-icon">
+              By
+            </div>
+
+            <div>
+              <h3>Bybit</h3>
+              <small>Crypto Exchange</small>
+            </div>
+
+          </div>
+
+          <p>
+            Platform crypto untuk spot, derivatives
+            dan berbagai fitur trading.
+          </p>
+
+          <a
+            href="LINK_AFFILIATE_BYBIT"
+            target="_blank"
+            class="visit">
+            Visit Bybit →
+          </a>
+
+        </div>
+
+
+        <!-- OKX -->
+
+        <div class="card">
+
+          <div class="card-top">
+
+            <div class="brand-icon">
+              OK
+            </div>
+
+            <div>
+              <h3>OKX</h3>
+              <small>Crypto Exchange</small>
+            </div>
+
+          </div>
+
+          <p>
+            Exchange crypto dengan berbagai market,
+            trading tools dan Web3 ecosystem.
+          </p>
+
+          <a
+            href="LINK_AFFILIATE_OKX"
+            target="_blank"
+            class="visit">
+            Visit OKX →
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FREE SIGNAL -->
+
+  <section id="signal">
+
+    <div class="container">
+
+      <div class="signal">
+
+        <div class="badge">
+          100% FREE
+        </div>
+
+        <h2>
+          Join Free Signal Group
+        </h2>
+
+        <p>
+          Dapatkan market update, trading setup,
+          edukasi dan insight market secara gratis.
+        </p>
+
+        <a
+          href="LINK_GRUP_SIGNAL"
+          target="_blank"
+          class="primary-btn">
+          Join Free Signal →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DONATE -->
+
+  <section class="donate">
+
+    <div class="container">
+
+      <a
+        href="LINK_DONATE"
+        target="_blank"
+        class="donate-btn">
+        ♡ Support / Donate
+      </a>
+
+      <p>
+        Support Dwinanta Capital untuk terus membuat
+        konten dan tools gratis.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="container">
+
+    © 2026 <strong>Dwinanta Capital</strong><br>
+
+    Grow Your Capital, Grow Your Future.
+
+  </div>
+
+</footer>
+
+
+</body>
+</html>
